@@ -23,7 +23,7 @@ Users can choose to display the ASCII art directly in the terminal or save it to
 		img, err := utils.OpenImage(config.InputFile)
 
 		if err != nil {
-			fmt.Printf("rror: %v \n", err)
+			fmt.Fprintf(os.Stderr, "Error: %v\n", err)
 			os.Exit(1)
 		}
 		scaledImage := core.ScaleImage(img, config.Width)
