@@ -62,7 +62,7 @@ func MapPixelsToASCII(params MapPixelParams) string {
 		} else {
 			asciiChar = asciiSet[int(grayColor.Y)*len(asciiSet)/256]
 		}
-	
+
 		if params.Colored {
 			ansiColor := RGBToANSI(colorPixel.R, colorPixel.G, colorPixel.B)
 			asciiArt[y][x] = fmt.Sprintf("%s%c%s", ansiColor, asciiChar, "\033[0m")
@@ -72,11 +72,14 @@ func MapPixelsToASCII(params MapPixelParams) string {
 
 	})
 
-	result := ""
+	var result strings.Builder
 	for _, row := range asciiArt {
-		result += strings.Join(row, "") + "\n"
+		for _, cell := range row {
+			result.WriteString(cell)
+		}
+		result.WriteByte('\n')
 	}
-	return result
+	return result.String()
 }
 
 func RGBToANSI(r, g, b uint8) string {

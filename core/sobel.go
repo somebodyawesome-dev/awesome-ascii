@@ -4,6 +4,7 @@ import (
 	"image"
 	"image/color"
 	"math"
+	"strings"
 
 	"github.com/somebodyawesome-dev/awesome-ascii.git/utils"
 )
@@ -22,7 +23,7 @@ func (s SobelImage) GetEdgesAngleAt(x, y int) float64 {
 func (s SobelImage) ApplyEgdesToAscii() string {
 
 	bounds := s.Bounds()
-	result := ""
+	var result strings.Builder
 
 	for y := bounds.Min.Y; y < bounds.Max.Y; y++ {
 		for x := bounds.Min.X; x < bounds.Max.X; x++ {
@@ -33,23 +34,23 @@ func (s SobelImage) ApplyEgdesToAscii() string {
 
 				if (edge >= 0 && edge < 0.05) || (edge > 0.95 && edge <= 1) {
 
-					result += "_"
+					result.WriteString("_")
 				} else if edge >= 0.45 && edge <= 0.55 {
-					result += "|"
+					result.WriteString("|")
 				} else if edge >= 0.05 && edge < 0.45 {
-					result += "/"
+					result.WriteString("/")
 				} else if edge >= 0.55 && edge <= 0.95 {
-					result += "\\"
+					result.WriteString("\\")
 				}
 
 			} else {
-				result += " "
+				result.WriteString(" ")
 			}
 		}
-		result += "\n"
+		result.WriteString("\n")
 
 	}
-	return result
+	return result.String()
 
 }
 
