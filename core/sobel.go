@@ -20,6 +20,23 @@ func (s SobelImage) GetEdgesAngleAt(x, y int) float64 {
 	return s.edgesAngle[y][x]
 }
 
+// edgeChar returns the character that follows the edge, which runs perpendicular to the gradient.
+func edgeChar(gradientAngle float64) string {
+	// opposite gradients (dark to light, light to dark) belong to the same edge
+	angle := math.Mod(gradientAngle, 0.5)
+
+	switch {
+	case angle <= 0.05 || angle >= 0.45:
+		return "|"
+	case angle < 0.2:
+		return "/"
+	case angle <= 0.3:
+		return "_"
+	default:
+		return "\\"
+	}
+}
+
 func (s SobelImage) ApplyEgdesToAscii() string {
 
 	bounds := s.Bounds()
@@ -28,26 +45,14 @@ func (s SobelImage) ApplyEgdesToAscii() string {
 	for y := bounds.Min.Y; y < bounds.Max.Y; y++ {
 		for x := bounds.Min.X; x < bounds.Max.X; x++ {
 
-			if s.GrayAt(x, y).Y < SOBEL_THRESHOLD {
-
-				edge := s.GetEdgesAngleAt(x, y)
-
-				if (edge >= 0 && edge < 0.05) || (edge > 0.95 && edge <= 1) {
-
-					result.WriteString("_")
-				} else if edge >= 0.45 && edge <= 0.55 {
-					result.WriteString("|")
-				} else if edge >= 0.05 && edge < 0.45 {
-					result.WriteString("/")
-				} else if edge >= 0.55 && edge <= 0.95 {
-					result.WriteString("\\")
-				}
-
-			} else {
-				result.WriteString(" ")
+			if s.GrayAt(x, y).Y >= SOBEL_THRESHOLD {
+				result.WriteByte(' ')
+				continue
 			}
+
+			result.WriteString(edgeChar(s.GetEdgesAngleAt(x, y)))
 		}
-		result.WriteString("\n")
+		result.WriteByte('\n')
 
 	}
 	return result.String()
@@ -99,7 +104,7 @@ func ApplySobel(img image.Gray) SobelImage {
 		angles[y][x] = 0.5*math.Atan2(float64(sobelY), float64(sobelX))/math.Pi + 0.5 // result in range [0, 1]
 	})
 
-	maxMagnitude := 0.0
+	maxMagnitude := 1.0 // smallest possible non-zero magnitude, avoids 0/0 on flat images
 	for _, row := range magnitudes {
 		for _, magnitude := range row {
 			maxMagnitude = max(maxMagnitude, magnitude)
