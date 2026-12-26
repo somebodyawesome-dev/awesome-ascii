@@ -67,7 +67,6 @@ func ApplySobel(img image.Gray) SobelImage {
 
 	magnitudes := make([][]float64, bounds.Max.Y)
 	angles := make([][]float64, bounds.Max.Y)
-	maxMagnitude := 0.0
 
 	for y := bounds.Min.Y; y < bounds.Max.Y; y++ {
 		//init slices
@@ -98,12 +97,14 @@ func ApplySobel(img image.Gray) SobelImage {
 		}
 		magnitudes[y][x] = math.Sqrt(float64(sobelX*sobelX + sobelY*sobelY))
 		angles[y][x] = 0.5*math.Atan2(float64(sobelY), float64(sobelX))/math.Pi + 0.5 // result in range [0, 1]
-
-		if magnitudes[y][x] > maxMagnitude {
-			maxMagnitude = magnitudes[y][x]
-		}
-
 	})
+
+	maxMagnitude := 0.0
+	for _, row := range magnitudes {
+		for _, magnitude := range row {
+			maxMagnitude = max(maxMagnitude, magnitude)
+		}
+	}
 
 	utils.ParallelImageProcess(bounds.Size(), func(x, y int) {
 

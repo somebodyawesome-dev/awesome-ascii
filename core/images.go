@@ -48,13 +48,13 @@ func MapPixelsToASCII(params MapPixelParams) string {
 	bounds := params.Img.Bounds()
 	asciiArt := make([][]string, bounds.Dy())
 	asciiSet, err := params.AsciiType.GetAsciiChars()
-	var asciiChar rune
 	for y := range asciiArt {
 
 		asciiArt[y] = make([]string, bounds.Dx())
 	}
 
 	utils.ParallelImageProcess(bounds.Size(), func(x, y int) {
+		var asciiChar rune
 		grayColor := params.Img.GrayAt(x, y)
 		colorPixel := params.ColorImage.At(x, y).(color.RGBA)
 		if err != nil {
