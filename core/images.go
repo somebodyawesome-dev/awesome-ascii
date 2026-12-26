@@ -24,7 +24,8 @@ func ScaleImage(img image.Image, newWidth uint16) image.Image {
 	height := bounds.Dy()
 
 	aspectRatio := float64(height) / float64(width)
-	newHeight := int(aspectRatio * float64(newWidth))
+	// terminal cells are about twice as tall as they are wide
+	newHeight := max(1, int(aspectRatio*float64(newWidth)/2))
 
 	scaledImage := image.NewRGBA(image.Rect(0, 0, int(newWidth), newHeight))
 	draw.CatmullRom.Scale(scaledImage, scaledImage.Bounds(), img, bounds, draw.Over, nil)
