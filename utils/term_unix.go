@@ -4,6 +4,7 @@ package utils
 
 import (
 	"fmt"
+	"os"
 	"syscall"
 	"unsafe"
 )
@@ -16,8 +17,8 @@ func getTerminalSize() TermSize {
 		uintptr(unsafe.Pointer(ws)))
 
 	if int(retCode) == -1 {
-		fmt.Println("Couldn't get tty size")
-		fmt.Println("Falling back to use default value for tty")
+		fmt.Fprintln(os.Stderr, "Couldn't get tty size")
+		fmt.Fprintln(os.Stderr, "Falling back to use default value for tty")
 		return *ws
 	}
 	return *ws

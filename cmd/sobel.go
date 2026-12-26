@@ -23,15 +23,13 @@ Users can choose to display the ASCII art directly in the terminal or save it to
 		img, err := utils.OpenImage(config.InputFile)
 
 		if err != nil {
-			fmt.Printf("rror: %v \n", err)
+			fmt.Fprintf(os.Stderr, "Error: %v\n", err)
 			os.Exit(1)
 		}
 		scaledImage := core.ScaleImage(img, config.Width)
 		grayImage := core.ConvertToGrayscale(scaledImage)
 		newImg := core.ApplySobel(grayImage)
-		// asciiArt := ascii.MapPixelsToASCII(newImg.Gray, asciiCharType)
-
-		asciiArt := newImg.ApplyEgdesToAscii()
+		asciiArt := newImg.ApplyEgdesToAscii(config.Colored, scaledImage)
 
 		if config.OutputFile != "" {
 			utils.ToFile(asciiArt, config.OutputFile)

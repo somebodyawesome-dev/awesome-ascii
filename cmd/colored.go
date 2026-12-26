@@ -19,14 +19,14 @@ var coloredCMD = &cobra.Command{
 	Long:  `This mode generates the images in colored mode, in which the user only have to choose what character to replace pixels with`,
 	Run: func(cmd *cobra.Command, args []string) {
 		if len([]rune(char)) != 1 {
-			fmt.Println("Error: Please provide exactly one character for the --char flag")
+			fmt.Fprintln(os.Stderr, "Error: Please provide exactly one character for the --char flag")
 			os.Exit(1)
 		}
 
 		img, err := utils.OpenImage(inputFile)
 
 		if err != nil {
-			fmt.Printf("rror: %v \n", err)
+			fmt.Fprintf(os.Stderr, "Error: %v\n", err)
 			os.Exit(1)
 		}
 		scaledImage := core.ScaleImage(img, width)

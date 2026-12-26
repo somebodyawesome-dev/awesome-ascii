@@ -24,7 +24,8 @@ func ScaleImage(img image.Image, newWidth uint16) image.Image {
 	height := bounds.Dy()
 
 	aspectRatio := float64(height) / float64(width)
-	newHeight := int(aspectRatio * float64(newWidth))
+	// terminal cells are about twice as tall as they are wide
+	newHeight := max(1, int(aspectRatio*float64(newWidth)/2))
 
 	scaledImage := image.NewRGBA(image.Rect(0, 0, int(newWidth), newHeight))
 	draw.CatmullRom.Scale(scaledImage, scaledImage.Bounds(), img, bounds, draw.Over, nil)
@@ -48,13 +49,13 @@ func MapPixelsToASCII(params MapPixelParams) string {
 	bounds := params.Img.Bounds()
 	asciiArt := make([][]string, bounds.Dy())
 	asciiSet, err := params.AsciiType.GetAsciiChars()
-	var asciiChar rune
 	for y := range asciiArt {
 
 		asciiArt[y] = make([]string, bounds.Dx())
 	}
 
 	utils.ParallelImageProcess(bounds.Size(), func(x, y int) {
+		var asciiChar rune
 		grayColor := params.Img.GrayAt(x, y)
 		colorPixel := params.ColorImage.At(x, y).(color.RGBA)
 		if err != nil {
@@ -62,7 +63,7 @@ func MapPixelsToASCII(params MapPixelParams) string {
 		} else {
 			asciiChar = asciiSet[int(grayColor.Y)*len(asciiSet)/256]
 		}
-	
+
 		if params.Colored {
 			ansiColor := RGBToANSI(colorPixel.R, colorPixel.G, colorPixel.B)
 			asciiArt[y][x] = fmt.Sprintf("%s%c%s", ansiColor, asciiChar, "\033[0m")
@@ -72,11 +73,14 @@ func MapPixelsToASCII(params MapPixelParams) string {
 
 	})
 
-	result := ""
+	var result strings.Builder
 	for _, row := range asciiArt {
-		result += strings.Join(row, "") + "\n"
+		for _, cell := range row {
+			result.WriteString(cell)
+		}
+		result.WriteByte('\n')
 	}
-	return result
+	return result.String()
 }
 
 func RGBToANSI(r, g, b uint8) string {
