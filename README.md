@@ -70,7 +70,7 @@ Users can choose to display the ASCII art directly in the terminal or save it to
 This is a basic example on how to convert a image to Ascii art using sobel
 
 ```
-go run main.go sobel -i images/girl.jpg -a extended -w 120 -t 130
+go run main.go sobel -i images/girl.jpg -w 120 -t 130
 ```
 
 ---
@@ -87,7 +87,7 @@ You can find here the list of flags to manipulate the output of a Sobel image
 
 ```
 Flags:
-  -a, --ascii-type AsciiCharType   Determine which set of ascii characters will be used (default basic)
+  -C, --color                      Select if the image should be colored or not
   -h, --help                       help for sobel
   -i, --input string               An image path which will be converted to ASCII
   -o, --output string              An output path for the converted image

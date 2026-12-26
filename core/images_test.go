@@ -48,12 +48,30 @@ func TestSobelEdgeCharacters(t *testing.T) {
 	}
 	for name, tt := range tests {
 		t.Run(name, func(t *testing.T) {
-			art := ApplySobel(paint(10, tt.lit)).ApplyEgdesToAscii()
+			art := ApplySobel(paint(10, tt.lit)).ApplyEgdesToAscii(false, nil)
 			drawn := strings.Join(strings.Fields(art), "")
 			if strings.Trim(drawn, tt.want) != "" || (drawn == "") != (tt.want == "") {
 				t.Errorf("want only %q, got:\n%s", tt.want, art)
 			}
 		})
+	}
+}
+
+func TestSobelColored(t *testing.T) {
+	gray := paint(10, func(x, y int) bool { return x >= 5 })
+	red := image.NewRGBA(gray.Bounds())
+	for i := 0; i < len(red.Pix); i += 4 {
+		red.Pix[i], red.Pix[i+3] = 255, 255
+	}
+	edges := ApplySobel(gray)
+
+	colored := edges.ApplyEgdesToAscii(true, red)
+	if !strings.Contains(colored, "\033[38;2;255;0;0m|\033[0m") {
+		t.Errorf("edges are not colored: %q", colored)
+	}
+	plain := strings.NewReplacer("\033[38;2;255;0;0m", "", "\033[0m", "").Replace(colored)
+	if plain != edges.ApplyEgdesToAscii(false, nil) {
+		t.Error("color changed the drawing")
 	}
 }
 
@@ -65,7 +83,7 @@ func TestOutputDoesNotDependOnConcurrency(t *testing.T) {
 	render := func() string {
 		scaled := ScaleImage(img, 150)
 		gray := ConvertToGrayscale(scaled)
-		return ConvertImageToASCII(false, img, 150, Extended) + ApplySobel(gray).ApplyEgdesToAscii()
+		return ConvertImageToASCII(false, img, 150, Extended) + ApplySobel(gray).ApplyEgdesToAscii(true, scaled)
 	}
 
 	procs := runtime.GOMAXPROCS(1)

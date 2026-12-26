@@ -37,7 +37,7 @@ func edgeChar(gradientAngle float64) string {
 	}
 }
 
-func (s SobelImage) ApplyEgdesToAscii() string {
+func (s SobelImage) ApplyEgdesToAscii(colored bool, colorImage image.Image) string {
 
 	bounds := s.Bounds()
 	var result strings.Builder
@@ -50,7 +50,12 @@ func (s SobelImage) ApplyEgdesToAscii() string {
 				continue
 			}
 
-			result.WriteString(edgeChar(s.GetEdgesAngleAt(x, y)))
+			char := edgeChar(s.GetEdgesAngleAt(x, y))
+			if colored {
+				pixel := colorImage.At(x, y).(color.RGBA)
+				char = RGBToANSI(pixel.R, pixel.G, pixel.B) + char + "\033[0m"
+			}
+			result.WriteString(char)
 		}
 		result.WriteByte('\n')
 
