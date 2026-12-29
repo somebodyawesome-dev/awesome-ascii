@@ -122,8 +122,8 @@ Flags:
 Versions follow [Semantic Versioning](https://semver.org) and come from the git tag. To release, tag a commit on `main`:
 
 ```
-git tag v0.1.0
-git push origin v0.1.0
+git tag v1.2.3
+git push origin v1.2.3
 ```
 
 The release workflow runs the tests, then publishes the binaries, packages, Docker image, Homebrew cask and Scoop manifest.
