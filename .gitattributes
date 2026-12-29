@@ -1,0 +1,2 @@
+# CRLF checkouts on Windows make `go mod tidy -diff` fail.
+* text=auto eol=lf
