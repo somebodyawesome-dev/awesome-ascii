@@ -1,0 +1,29 @@
+{
+    "version": "0.1.1",
+    "architecture": {
+        "32bit": {
+            "url": "https://github.com/somebodyawesome-dev/awesome-ascii/releases/download/v0.1.1/awesome-ascii_0.1.1_windows_386.zip",
+            "bin": [
+                "awesome-ascii.exe"
+            ],
+            "hash": "3463daf1c5bdce0b3077157394080ad17b2eebe5acebd0d66183b07445228e12"
+        },
+        "64bit": {
+            "url": "https://github.com/somebodyawesome-dev/awesome-ascii/releases/download/v0.1.1/awesome-ascii_0.1.1_windows_amd64.zip",
+            "bin": [
+                "awesome-ascii.exe"
+            ],
+            "hash": "1a0aba715e101bc206de5afcb868bb8c74a5976594e1358678c7204032af6f41"
+        },
+        "arm64": {
+            "url": "https://github.com/somebodyawesome-dev/awesome-ascii/releases/download/v0.1.1/awesome-ascii_0.1.1_windows_arm64.zip",
+            "bin": [
+                "awesome-ascii.exe"
+            ],
+            "hash": "e7266d51406e9d786563f5451a8ac2f6895691657256cdc9cfb0803086e644a6"
+        }
+    },
+    "homepage": "https://github.com/somebodyawesome-dev/awesome-ascii",
+    "license": "MIT",
+    "description": "Convert images into ASCII art in your terminal."
+}
