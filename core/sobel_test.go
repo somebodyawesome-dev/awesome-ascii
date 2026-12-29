@@ -3,7 +3,7 @@ package core
 import (
 	"testing"
 
-	"github.com/somebodyawesome-dev/awesome-ascii.git/utils"
+	"github.com/somebodyawesome-dev/awesome-ascii/utils"
 )
 
 func BenchmarkSobel(b *testing.B) {

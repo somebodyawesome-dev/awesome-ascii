@@ -1,7 +1,7 @@
 package config
 
 import (
-	"github.com/somebodyawesome-dev/awesome-ascii.git/core"
+	"github.com/somebodyawesome-dev/awesome-ascii/core"
 	"github.com/spf13/cobra"
 )
 

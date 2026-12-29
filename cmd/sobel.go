@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/somebodyawesome-dev/awesome-ascii.git/config"
-	"github.com/somebodyawesome-dev/awesome-ascii.git/core"
-	"github.com/somebodyawesome-dev/awesome-ascii.git/utils"
+	"github.com/somebodyawesome-dev/awesome-ascii/config"
+	"github.com/somebodyawesome-dev/awesome-ascii/core"
+	"github.com/somebodyawesome-dev/awesome-ascii/utils"
 	"github.com/spf13/cobra"
 )
 

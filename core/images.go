@@ -6,7 +6,7 @@ import (
 	"image/color"
 	"strings"
 
-	"github.com/somebodyawesome-dev/awesome-ascii.git/utils"
+	"github.com/somebodyawesome-dev/awesome-ascii/utils"
 	"golang.org/x/image/draw"
 )
 

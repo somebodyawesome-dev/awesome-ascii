@@ -1,4 +1,4 @@
-module github.com/somebodyawesome-dev/awesome-ascii.git
+module github.com/somebodyawesome-dev/awesome-ascii
 
 go 1.22.5
 
