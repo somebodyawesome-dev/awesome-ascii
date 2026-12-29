@@ -5,10 +5,11 @@ import (
 	"log"
 	"os"
 	"runtime"
+	"runtime/debug"
 
-	"github.com/somebodyawesome-dev/awesome-ascii.git/config"
-	"github.com/somebodyawesome-dev/awesome-ascii.git/core"
-	"github.com/somebodyawesome-dev/awesome-ascii.git/utils"
+	"github.com/somebodyawesome-dev/awesome-ascii/config"
+	"github.com/somebodyawesome-dev/awesome-ascii/core"
+	"github.com/somebodyawesome-dev/awesome-ascii/utils"
 	"github.com/spf13/cobra"
 )
 
@@ -47,7 +48,16 @@ The command also allows for adjusting the concurrency level to optimize performa
 		//set concurrency
 		runtime.GOMAXPROCS(concurrency)
 	},
-	Version: "0.0.1-alpha",
+	Version: buildVersion(),
+}
+
+// buildVersion returns the version Go stamps into the binary: the git tag for
+// release builds and `go install`, a pseudo-version or "(devel)" otherwise.
+func buildVersion() string {
+	if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" {
+		return info.Main.Version
+	}
+	return "unknown"
 }
 
 // Execute adds all child commands to the root command and sets flags appropriately.

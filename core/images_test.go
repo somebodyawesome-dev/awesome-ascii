@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/somebodyawesome-dev/awesome-ascii.git/utils"
+	"github.com/somebodyawesome-dev/awesome-ascii/utils"
 )
 
 func paint(size int, lit func(x, y int) bool) image.Gray {

@@ -6,7 +6,7 @@ import (
 	"math"
 	"strings"
 
-	"github.com/somebodyawesome-dev/awesome-ascii.git/utils"
+	"github.com/somebodyawesome-dev/awesome-ascii/utils"
 )
 
 var SOBEL_THRESHOLD uint8 = 130
