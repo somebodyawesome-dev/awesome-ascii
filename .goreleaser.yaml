@@ -1,0 +1,98 @@
+version: 2
+project_name: awesome-ascii
+
+builds:
+  - env: [CGO_ENABLED=0]
+    flags: [-trimpath]
+    ldflags: [-s -w]
+    mod_timestamp: "{{ .CommitTimestamp }}"
+    goos: [linux, darwin, windows, freebsd, openbsd, netbsd, dragonfly]
+    goarch: ["386", amd64, arm, arm64, loong64, mips, mipsle, mips64, mips64le, ppc64, ppc64le, riscv64, s390x]
+
+archives:
+  - format_overrides:
+      - goos: windows
+        formats: [zip]
+
+checksum:
+  name_template: checksums.txt
+
+docker_digest:
+  name_template: digests.txt
+
+nfpms:
+  - formats: [deb, rpm, apk, archlinux]
+    maintainer: somebodyawesome-dev <somebodyawesome-dev@users.noreply.github.com>
+    description: Convert images into ASCII art in your terminal.
+    homepage: https://github.com/somebodyawesome-dev/awesome-ascii
+    license: MIT
+    section: graphics
+
+dockers_v2:
+  - images: [ghcr.io/somebodyawesome-dev/awesome-ascii]
+    tags:
+      - "{{ .Version }}"
+      - "{{ if not .Prerelease }}latest{{ end }}"
+    platforms: [linux/amd64, linux/arm64, linux/arm/v6, linux/386, linux/ppc64le, linux/riscv64, linux/s390x]
+    annotations:
+      org.opencontainers.image.description: Convert images into ASCII art in your terminal.
+      org.opencontainers.image.licenses: MIT
+      org.opencontainers.image.revision: "{{ .FullCommit }}"
+      org.opencontainers.image.version: "{{ .Version }}"
+    labels:
+      # Links the GHCR package to this repository.
+      org.opencontainers.image.source: https://github.com/somebodyawesome-dev/awesome-ascii
+
+# This repository doubles as the Homebrew tap and the Scoop bucket, so the
+# workflow's own GITHUB_TOKEN is enough to publish to both.
+homebrew_casks:
+  - repository: &repo
+      owner: somebodyawesome-dev
+      name: awesome-ascii
+      branch: main
+    directory: Casks
+    description: Convert images into ASCII art in your terminal
+    homepage: https://github.com/somebodyawesome-dev/awesome-ascii
+    commit_msg_template: "chore(release): update Homebrew cask to {{ .Tag }}"
+    skip_upload: auto
+    hooks:
+      post:
+        # The binary is not notarized by Apple, so Gatekeeper would refuse to run it.
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/awesome-ascii"]
+          end
+
+scoops:
+  - repository: *repo
+    directory: bucket
+    description: Convert images into ASCII art in your terminal.
+    homepage: https://github.com/somebodyawesome-dev/awesome-ascii
+    license: MIT
+    commit_msg_template: "chore(release): update Scoop manifest to {{ .Tag }}"
+    skip_upload: auto
+
+changelog:
+  sort: asc
+  filters:
+    include:
+      - '^(feat|fix|perf)(\(.+\))?!?: '
+      - '^\w+(\(.+\))?!: '
+  groups:
+    - title: Breaking changes
+      regexp: '^.*?\w+(\(.+\))?!: '
+      order: 0
+    - title: Features
+      regexp: '^.*?feat(\(.+\))?: '
+      order: 1
+    - title: Bug fixes
+      regexp: '^.*?fix(\(.+\))?: '
+      order: 2
+    - title: Performance
+      regexp: '^.*?perf(\(.+\))?: '
+      order: 3
+
+release:
+  prerelease: auto
+  # Lets a release that failed halfway be finished by re-running the job.
+  replace_existing_artifacts: true
